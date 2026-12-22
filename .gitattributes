@@ -1,0 +1,11 @@
+* text=auto eol=lf
+
+*.php diff=php
+*.md diff=markdown
+*.pem text eol=lf
+*.json text eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary
+*.bin binary

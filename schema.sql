@@ -1,0 +1,7 @@
+-- The tables this sample needs. In the full application, notice and notice_lot have more columns
+-- and foreign keys, and Doctrine migrations create everything.
+CREATE TABLE notice (id INT NOT NULL AUTO_INCREMENT, title_fr TEXT DEFAULT NULL, title_ar TEXT DEFAULT NULL, details_status VARCHAR(16) NOT NULL DEFAULT 'ok', is_test TINYINT(1) NOT NULL DEFAULT 0, published_at DATETIME NOT NULL, PRIMARY KEY (id)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE notice_lot (notice_id INT NOT NULL, lot_number VARCHAR(16) NOT NULL, position INT NOT NULL, title TEXT DEFAULT NULL, PRIMARY KEY (notice_id, lot_number)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE text_vector (model VARCHAR(32) NOT NULL, text_hash CHAR(40) NOT NULL, text TEXT NOT NULL, raw VECTOR(1024) NOT NULL, centred VECTOR(1024) DEFAULT NULL, mean_version INT DEFAULT NULL, created_at DATETIME NOT NULL, PRIMARY KEY (model, text_hash)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE notice_text (notice_id INT NOT NULL, text_hash CHAR(40) NOT NULL, kind VARCHAR(8) NOT NULL, lot_number VARCHAR(16) DEFAULT NULL, PRIMARY KEY (notice_id, text_hash), INDEX idx_notice_text_hash (text_hash)) DEFAULT CHARACTER SET utf8mb4;
+CREATE TABLE embedding_mean (version INT NOT NULL, model VARCHAR(32) NOT NULL, computed_at DATETIME NOT NULL, window_from DATETIME NOT NULL, window_to DATETIME NOT NULL, text_count INT NOT NULL, mean_vector VECTOR(1024) NOT NULL, PRIMARY KEY (version)) DEFAULT CHARACTER SET utf8mb4;
